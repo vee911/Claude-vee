@@ -1,0 +1,184 @@
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.wrap { padding: 1.5rem 0; font-family: var(--font-sans); }
+.section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
+.auth-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.auth-table th { background: var(--color-background-secondary); font-weight: 500; color: var(--color-text-primary); padding: 10px 10px; text-align: left; border-bottom: 0.5px solid var(--color-border-tertiary); border-top: 0.5px solid var(--color-border-tertiary); }
+.auth-table td { padding: 10px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: top; line-height: 1.5; }
+.auth-table tr:last-child td { border-bottom: none; }
+.auth-table tr:hover td { background: var(--color-background-secondary); }
+.chk { color: #0F6E56; font-size: 14px; }
+.dash { color: var(--color-text-secondary); }
+.limit { font-size: 11px; color: var(--color-text-secondary); }
+.role-badge { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 20px; margin-bottom: 2px; }
+.rb-orange { background: #FAEEDA; color: #633806; }
+.rb-blue { background: #E6F1FB; color: #0C447C; }
+.rb-gray { background: #F1EFE8; color: #444441; }
+@media (prefers-color-scheme: dark) {
+  .rb-orange { background: #412402; color: #FAC775; }
+  .rb-blue { background: #042C53; color: #B5D4F4; }
+  .rb-gray { background: #2C2C2A; color: #D3D1C7; }
+  .chk { color: #5DCAA5; }
+}
+.divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 0.75rem; }
+.detail-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 0.875rem 1rem; }
+.detail-card h3 { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+.detail-list { list-style: none; font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; }
+.detail-list li::before { content: "·"; margin-right: 6px; color: var(--color-text-secondary); }
+.highlight { color: var(--color-text-primary); font-weight: 500; }
+@media (max-width: 500px) { .detail-grid { grid-template-columns: 1fr; } }
+</style>
+<div class="wrap">
+  <div class="section-title">ตารางผู้มีอำนาจพิจารณาอนุญาตการลา</div>
+  <div style="overflow-x: auto;">
+  <table class="auth-table">
+    <thead>
+      <tr>
+        <th style="min-width:130px">ผู้มีอำนาจอนุมัติ</th>
+        <th style="min-width:80px">ลาป่วย</th>
+        <th style="min-width:80px">ลากิจ</th>
+        <th style="min-width:80px">คลอดบุตร</th>
+        <th style="min-width:80px">ช่วยคลอด</th>
+        <th style="min-width:80px">พักผ่อน</th>
+        <th style="min-width:80px">อุปสมบท/ฮัจย์</th>
+        <th style="min-width:80px">ศึกษา/อบรม</th>
+        <th style="min-width:80px">ต่างประเทศ</th>
+        <th style="min-width:80px">ติดตามคู่สมรส</th>
+        <th style="min-width:80px">ฟื้นฟูอาชีพ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <span class="role-badge rb-orange">นายก อบต.</span><br>
+          <span class="limit">ไม่จำกัดจำนวนวัน</span>
+        </td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+      </tr>
+      <tr>
+        <td>
+          <span class="role-badge rb-blue">ปลัด อบต.</span><br>
+          <span class="limit">ไม่เกิน 60 วัน (ลาป่วย/กิจ)</span><br>
+          <span class="limit">ไม่เกิน 30 วัน (คลอด)</span>
+        </td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+      </tr>
+      <tr>
+        <td>
+          <span class="role-badge rb-gray">ผอ.กอง / หัวหน้าสำนัก</span><br>
+          <span class="limit">ไม่เกิน 30 วัน (ลาป่วย)</span><br>
+          <span class="limit">ไม่เกิน 15 วัน (ลากิจ)</span>
+        </td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="chk">✓</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+        <td><span class="dash">—</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-title">เงื่อนไขสำคัญที่ควรรู้</div>
+  <div class="detail-grid">
+    <div class="detail-card">
+      <h3>🏥 ลาป่วย</h3>
+      <ul class="detail-list">
+        <li>ลา <span class="highlight">1–2 วัน</span> ไม่ต้องมีใบรับรองแพทย์</li>
+        <li>ลา <span class="highlight">&gt; 3 วัน</span> ต้องมีใบรับรองแพทย์</li>
+        <li>ลาเกิน 30 วัน อาจให้ตรวจจากแพทย์ราชการ</li>
+        <li>ได้รับเงินเดือนระหว่างลา</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>👶 ลาคลอดบุตร</h3>
+      <ul class="detail-list">
+        <li>ลาได้ <span class="highlight">ไม่เกิน 90 วัน</span> รวมวันหยุดราชการ</li>
+        <li>ไม่ต้องมีใบรับรองแพทย์</li>
+        <li>ลาก่อนหรือหลังวันคลอดก็ได้</li>
+        <li>ได้รับเงินเดือนระหว่างลา</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>🏖️ ลาพักผ่อน</h3>
+      <ul class="detail-list">
+        <li>มีสิทธิ์ <span class="highlight">10 วันทำการ/ปี</span></li>
+        <li>สะสมได้ไม่เกิน <span class="highlight">20 วัน</span> (รับราชการ &lt; 10 ปี)</li>
+        <li>สะสมได้ไม่เกิน <span class="highlight">30 วัน</span> (รับราชการ ≥ 10 ปี)</li>
+        <li>บรรจุใหม่ &lt; 6 เดือน ยังไม่มีสิทธิ์</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>📋 ลากิจส่วนตัว</h3>
+      <ul class="detail-list">
+        <li>ลาได้ <span class="highlight">ไม่เกิน 10 วัน/ปี</span></li>
+        <li>ต้องได้รับอนุญาตก่อนลา</li>
+        <li>กรณีเร่งด่วน แจ้งเหตุได้ และยื่นใบลาวันแรกที่กลับ</li>
+        <li>ได้รับเงินเดือนระหว่างลา</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>🕌 ลาอุปสมบท / ฮัจย์</h3>
+      <ul class="detail-list">
+        <li>ได้รับอนุญาต <span class="highlight">ครั้งเดียว</span> ตลอดรับราชการ</li>
+        <li>ยื่นล่วงหน้าไม่น้อยกว่า <span class="highlight">60 วัน</span></li>
+        <li>ฮัจย์: ออกเดินทางภายใน 10 วันนับแต่เริ่มลา</li>
+        <li>กลับมาภายใน 5 วันหลังพิธี</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>💑 ลาติดตามคู่สมรส</h3>
+      <ul class="detail-list">
+        <li>คู่สมรสต้องรับราชการ/ปฏิบัติงานต่างประเทศ</li>
+        <li>ลาได้ <span class="highlight">ไม่เกิน 2 ปี</span> ต่อครั้ง</li>
+        <li>ต่ออายุได้อีก 2 ปี แต่รวมไม่เกิน <span class="highlight">4 ปี</span></li>
+        <li>ไม่ได้รับเงินเดือนระหว่างลา</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>🌐 ลาปฏิบัติงานระหว่างประเทศ</h3>
+      <ul class="detail-list">
+        <li>ต้องส่งใบลาถึง นายก อบต.</li>
+        <li>ลาได้ <span class="highlight">ไม่เกิน 1 ปี</span></li>
+        <li>รายงานตัวภายใน <span class="highlight">15 วัน</span> หลังสิ้นสุด</li>
+        <li>รายงานผลภายใน 30 วัน</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h3>🩺 ลาฟื้นฟูสมรรถภาพอาชีพ</h3>
+      <ul class="detail-list">
+        <li>กรณีได้รับอันตรายจากการปฏิบัติหน้าที่</li>
+        <li>ลาได้ <span class="highlight">ไม่เกิน 12 เดือน</span></li>
+        <li>หลักสูตรต้องเป็น <span class="highlight">ส่วนราชการ</span> รับรอง</li>
+        <li>แสดงหลักฐานการเข้ารับการฝึกอบรมด้วย</li>
+      </ul>
+    </div>
+  </div>
+</div>
+                                                                        
